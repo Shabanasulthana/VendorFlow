@@ -13,7 +13,12 @@ if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !MCP_API_KEY) {
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://vendorflow-zm6l.onrender.com"
+  ]
+}));
 app.use(express.json());
 
 app.get('/health', (_req, res) => res.json({ ok: true, service: 'VendorFlow MCP', aiInsideApp: false }));
